@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                          xmlns:local="clr-namespace:FoodShareUSA"
+             xmlns:models="clr-namespace:FoodShareUSA.Models"
+             xmlns:viewModels="clr-namespace:FoodShareUSA.ViewModels"
+             x:Class="FoodShareUSA.DonorWaitingPage"
+             x:DataType="viewModels:DonorWaitingViewModel"
+             Title="Donor Waiting">
+
+    <Grid>
+        <Image Source="{local:BucketImage produce.jpg}" Aspect="AspectFill" Opacity="0.22" InputTransparent="True" />
+
+        <ScrollView VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout Margin="25" Spacing="16">
+                <Label Text="{Binding Title}" Style="{StaticResource Headline}" />
+                <Border Padding="16" StrokeShape="RoundRectangle 8">
+                    <Label Text="{Binding GleanerStatusText}" FontAttributes="Bold" FontSize="18" TextColor="{Binding GleanerStatusColor}" />
+                </Border>
+
+                <Border Padding="16" StrokeShape="RoundRectangle 8">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Order details" FontAttributes="Bold" />
+                        <Label Text="{Binding OrderGuid, StringFormat='Order ID: {0}'}" FontSize="12" />
+                        <Label Text="{Binding PlacedDate, StringFormat='Date: {0}'}" />
+                        <Label Text="{Binding PlacedTime, StringFormat='Time: {0}'}" />
+                        <Label Text="{Binding TotalWeightText, StringFormat='Total weight: {0}'}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="16" StrokeShape="RoundRectangle 8">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding PositionText}" FontAttributes="Bold" TextColor="Green" />
+                        <Label Text="{Binding OrderStatus, StringFormat='Status: {0}'}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="16" StrokeShape="RoundRectangle 8">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Donor" FontAttributes="Bold" />
+                        <Label Text="{Binding DonorName}" Style="{StaticResource SubHeadline}" />
+                        <Label Text="{Binding DonorDescription}" />
+                        <Label Text="{Binding DonorAddress}" />
+                        <Label Text="{Binding DonorAvailability}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="16" StrokeShape="RoundRectangle 8">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Cart" FontAttributes="Bold" />
+                        <Label Text="{Binding PlacedAt}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}" Spacing="8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:CartItem">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                            <Label Text="{Binding QuantityLabel}" FontSize="12" />
+                                            <Label Text="{Binding WeightLabel}" FontSize="12" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding TotalPrice, StringFormat='{}{0:C}'}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Text="{Binding CartSummary}" />
+                        <Label Text="{Binding TotalPrice}" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="View requests" Command="{Binding BackToDonorsCommand}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

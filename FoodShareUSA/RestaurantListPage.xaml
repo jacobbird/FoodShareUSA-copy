@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                          xmlns:local="clr-namespace:FoodShareUSA"
+             x:Class="FoodShareUSA.RestaurantListPage"
+             Title="Food Donors">
+
+    <Grid>
+    <Image
+        Source="{local:BucketImage produce.jpg}"
+        Aspect="AspectFill"
+        Opacity="0.22"
+        InputTransparent="True" />
+    <ScrollView VerticalScrollBarVisibility="Always">
+    <Grid Padding="15" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="15">
+
+        <Label
+            Grid.Row="0"
+            Text="{Binding Title}"
+            Style="{StaticResource Headline}"
+            SemanticProperties.HeadingLevel="Level1" />
+
+        <Label
+            Grid.Row="1"
+            Text="{Binding Description}"
+            Style="{StaticResource SubHeadline}"
+            SemanticProperties.HeadingLevel="Level2" />
+
+        <ActivityIndicator
+            Grid.Row="2"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}"
+            HorizontalOptions="Start" />
+
+        <Border
+            Grid.Row="3"
+            x:Name="DonorManagement"
+            IsVisible="False"
+            Margin="15"
+            Padding="15"
+            BackgroundColor="#F2FFFFFF">
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Donor Details" FontAttributes="Bold" FontSize="18" />
+                <Border Stroke="#9E9E9E" StrokeThickness="1" Padding="12" BackgroundColor="#FFFFFF">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Name" FontAttributes="Bold" />
+                        <Entry x:Name="DonorNameEntry" Placeholder="Donor name" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Stroke="#9E9E9E" StrokeThickness="1" Padding="12" BackgroundColor="#FFFFFF">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Description" FontAttributes="Bold" />
+                        <Editor x:Name="DonorDescriptionEditor" Placeholder="Description" HeightRequest="80" AutoSize="TextChanges" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Stroke="#9E9E9E" StrokeThickness="1" Padding="12" BackgroundColor="#FFFFFF">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Address" FontAttributes="Bold" />
+                        <Entry x:Name="DonorAddressEntry" Placeholder="Address" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Stroke="#9E9E9E" StrokeThickness="1" Padding="12" BackgroundColor="#FFFFFF">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Hours" FontAttributes="Bold" />
+                        <Entry x:Name="DonorHoursEntry" Placeholder="Hours" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label x:Name="DonorFormStatus" TextColor="Red" />
+                <HorizontalStackLayout Spacing="15">
+                    <Button Text="Save donor listing" Clicked="OnSaveDonorClicked" />
+                    <Button Text="Delete" BackgroundColor="#B71C1C" Clicked="OnDeleteDonorClicked" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border
+            Grid.Row="4"
+            x:Name="DonorListingPreview"
+            IsVisible="False"
+            Margin="15"
+            Padding="15"
+            BackgroundColor="#F2FFFFFF">
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Saved listing preview" FontAttributes="Bold" FontSize="16" />
+                <Label x:Name="DonorPreviewName" FontAttributes="Bold" FontSize="18" />
+                <Label x:Name="DonorPreviewDescription" />
+                <Label x:Name="DonorPreviewAddress" />
+                <Label x:Name="DonorPreviewHours" />
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Delete" BackgroundColor="#B71C1C" Clicked="OnDeleteDonorClicked" />
+                    <Button Text="Menu" Clicked="OnPreviewMenuClicked" />
+                    <Button Text="Map" Clicked="OnPreviewMapClicked" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView
+            Grid.Row="5"
+            VerticalScrollBarVisibility="Always"
+            x:Name="RestaurantsCollection"
+            ItemsSource="{Binding Restaurants}"
+            SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding ErrorMessage}" TextColor="Red" />
+                    <Label Text="No donors are currently available." />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,0,0,15" Padding="15">
+                        <VerticalStackLayout Spacing="8">
+                            <Label
+                                Text="{Binding Name}"
+                                FontAttributes="Bold"
+                                FontSize="18" />
+                            <Label Text="{Binding Availability}" />
+                            <Label Text="{Binding Address}" />
+                            <HorizontalStackLayout Spacing="10">
+                                <Button
+                                    Text="View menu"
+                                    Clicked="OnViewRestaurantClicked"
+                                    CommandParameter="{Binding .}" />
+                                <Button
+                                    Text="Show on map"
+                                    Clicked="OnShowOnMapClicked"
+                                    CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+    </ScrollView>
+    </Grid>
+
+</ContentPage>

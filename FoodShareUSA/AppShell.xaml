@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FoodShareUSA.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FoodShareUSA"
+    BackgroundImageSource="{local:BucketImage produce.jpg}"
+    Title="FoodShareUSA">
+
+    <ShellContent
+        Title="Supporters"
+        ContentTemplate="{DataTemplate local:SupportersPage}"
+        Route="Supporters"
+        FlyoutItemIsVisible="False" />
+
+    <ShellContent
+        x:Name="HomeTab"
+        Title="Home"
+        ContentTemplate="{DataTemplate local:HomePage}"
+        Route="Home" />
+
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate local:LoginPage}"
+        Route="Login"
+        FlyoutItemIsVisible="False" />
+
+    <ShellContent x:Name="GleanerRequestsTab"
+        Title="Gleaner Requests"
+        ContentTemplate="{DataTemplate local:GleanerRequestsPage}"
+        Route="GleanerRequests"
+        FlyoutItemIsVisible="False" />
+
+    <ShellContent x:Name="SchedulePickupTab" Title="Schedule a Pickup" ContentTemplate="{DataTemplate local:SchedulePickupPage}" Route="SchedulePickup" />
+    <ShellContent x:Name="RequestsTab" Title="Requests" ContentTemplate="{DataTemplate local:RequestsPage}" Route="DonorRequests" FlyoutItemIsVisible="False" />
+    <ShellContent x:Name="FoodDonorsTab" Title="Food Donors"
+        ContentTemplate="{DataTemplate local:RestaurantListPage}"
+        Route="RestaurantList" />
+
+    <ShellContent
+        x:Name="CartTab"
+        Title="Cart"
+        ContentTemplate="{DataTemplate local:CartPage}"
+        Route="Cart" />
+
+    <MenuItem x:Name="BecomeDonorItem" Text="Become a Food Donor" Clicked="OnBecomeDonorClicked" />
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters><Setter Property="BackgroundColor" Value="Transparent" /></VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters><Setter Property="BackgroundColor" Value="#28808080" /></VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters><Setter Property="BackgroundColor" Value="#40808080" /></VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <Label Text="{Binding Title}" FontSize="15" Padding="16,10" VerticalOptions="Center">
+                </Label>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <Shell.MenuItemTemplate>
+        <DataTemplate>
+            <Grid>
+                <Label Text="{Binding Text}" FontSize="15" Padding="16,10" VerticalOptions="Center">
+                </Label>
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
+
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="0">
+            <Label x:Name="SupportersButton" Text="Supporters" FontSize="15" Padding="16,10" BackgroundColor="Transparent"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnSupportersClicked" /><PointerGestureRecognizer PointerEntered="OnMenuPointerEntered" PointerExited="OnMenuPointerExited" /></Label.GestureRecognizers></Label>
+            <Label x:Name="LoginButton" Text="Login" FontSize="15" Padding="16,10" BackgroundColor="Transparent"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnLoginClicked" /><PointerGestureRecognizer PointerEntered="OnMenuPointerEntered" PointerExited="OnMenuPointerExited" /></Label.GestureRecognizers></Label>
+            <Label x:Name="FindFoodButton" Text="Find Food" FontSize="15" Padding="16,10" BackgroundColor="Transparent"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnFindFoodClicked" /><PointerGestureRecognizer PointerEntered="OnMenuPointerEntered" PointerExited="OnMenuPointerExited" /></Label.GestureRecognizers></Label>
+            <Label x:Name="DonorHeading" Text="FOOD DONOR" FontAttributes="Bold" FontSize="12" Margin="16,0,16,0" IsVisible="False" />
+            <BoxView x:Name="DonorDivider" HeightRequest="1" Color="Gray" Margin="12,0" IsVisible="False" />
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <Shell.FlyoutFooter>
+        <VerticalStackLayout Padding="0">
+            <Label x:Name="ShowDonorCredentialsButton" Text="Show Food Donor Credentials" FontSize="15" Padding="16,10" IsVisible="False" BackgroundColor="Transparent"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnShowDonorCredentialsClicked" /><PointerGestureRecognizer PointerEntered="OnMenuPointerEntered" PointerExited="OnMenuPointerExited" /></Label.GestureRecognizers></Label>
+            <Label x:Name="GleanerHeading" Text="GLEANER" FontAttributes="Bold" FontSize="12" Margin="16,0,16,0" IsVisible="False" />
+            <BoxView x:Name="GleanerDivider" HeightRequest="1" Color="Gray" Margin="12,0" IsVisible="False" />
+            <Label x:Name="GleanerRequestsButton" Text="Gleaner Requests" FontSize="15" Padding="16,10" IsVisible="False" BackgroundColor="Transparent"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnGleanerRequestsClicked" /><PointerGestureRecognizer PointerEntered="OnMenuPointerEntered" PointerExited="OnMenuPointerExited" /></Label.GestureRecognizers></Label>
+            <Label x:Name="BecomeGleanerButton" Text="Become a Gleaner" FontSize="15" Padding="16,10" BackgroundColor="Transparent"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnBecomeGleanerClicked" /><PointerGestureRecognizer PointerEntered="OnMenuPointerEntered" PointerExited="OnMenuPointerExited" /></Label.GestureRecognizers></Label>
+            <Label x:Name="ShowGleanerCredentialsButton" Text="Show Gleaner Credentials" FontSize="15" Padding="16,10" IsVisible="False" BackgroundColor="Transparent"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnShowGleanerCredentialsClicked" /><PointerGestureRecognizer PointerEntered="OnMenuPointerEntered" PointerExited="OnMenuPointerExited" /></Label.GestureRecognizers></Label>
+            <Label x:Name="SignOutButton" Text="Sign out" FontSize="15" Padding="16,10" IsVisible="False" BackgroundColor="Transparent"><Label.GestureRecognizers><TapGestureRecognizer Tapped="OnSignOutClicked" /><PointerGestureRecognizer PointerEntered="OnMenuPointerEntered" PointerExited="OnMenuPointerExited" /></Label.GestureRecognizers></Label>
+        </VerticalStackLayout>
+    </Shell.FlyoutFooter>
+
+</Shell>

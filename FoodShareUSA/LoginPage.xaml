@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                          xmlns:local="clr-namespace:FoodShareUSA"
+             x:Class="FoodShareUSA.LoginPage"
+             Title="Login">
+
+    <Grid>
+        <Image
+            Source="{local:BucketImage produce.jpg}"
+            Aspect="AspectFill"
+            Opacity="0.22"
+            InputTransparent="True" />
+
+        <ScrollView VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout
+                Margin="25"
+                Spacing="16"
+                VerticalOptions="Center">
+                <Label
+                    Text="Login"
+                    Style="{StaticResource Headline}"
+                    SemanticProperties.HeadingLevel="Level1" />
+
+                <Label Text="Email" FontAttributes="Bold" Margin="0,0,0,-12" />
+                <Border Padding="4">
+                    <Entry
+                        x:Name="EmailEntry"
+                        Placeholder="Email"
+                        Keyboard="Email"
+                        Text="{Binding Email}"
+                        AutomationId="Email" />
+                </Border>
+
+                <Label Text="Password" FontAttributes="Bold" Margin="0,0,0,-12" />
+                <Border Padding="4">
+                    <Entry
+                        x:Name="PasswordEntry"
+                        Placeholder="Password"
+                        IsPassword="True"
+                        Text="{Binding Password}"
+                        AutomationId="Password" />
+                </Border>
+
+                <Label Text="OR CONTINUE WITH" HorizontalTextAlignment="Center" TextColor="Gray" FontSize="12" />
+                <Button
+                    Text="Continue with Google"
+                    BackgroundColor="White"
+                    TextColor="#202124"
+                    BorderColor="#DADCE0"
+                    BorderWidth="1"
+                    Command="{Binding GoogleSignInCommand}"
+                    AutomationId="GoogleSignIn" />
+                <Button
+                    Text="Continue with Apple"
+                    BackgroundColor="Black"
+                    TextColor="White"
+                    Command="{Binding AppleSignInCommand}"
+                    AutomationId="AppleSignIn" />
+
+                <Button
+                    Text="Log in"
+                    HorizontalOptions="Fill"
+                    Command="{Binding LoginCommand}" />
+                <Label Text="Forgot password?" TextColor="#1D7A38" TextDecorations="Underline" HorizontalOptions="Start">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ForgotPasswordCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Button
+                    Text="Register"
+                    HorizontalOptions="Fill"
+                    Command="{Binding NavigateToRegisterCommand}" />
+                <Label Text="{Binding Message}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="True">
+                            <Setter Property="TextColor" Value="#B3261E" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="False">
+                            <Setter Property="TextColor" Value="#1D7A38" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
+

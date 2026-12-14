@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FoodShareUSA.RequestsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:local="clr-namespace:FoodShareUSA"
+    xmlns:vm="clr-namespace:FoodShareUSA.ViewModels"
+    Title="Requests">
+
+    <Grid>
+        <Image Source="{local:BucketImage produce.jpg}" Aspect="AspectFill" Opacity="0.22" InputTransparent="True" />
+
+        <ScrollView VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout Padding="16" Spacing="12">
+                <Label Text="Requests" Style="{StaticResource Headline}" />
+                <Label Text="Look up requests by date" FontAttributes="Bold" />
+                <DatePicker Date="{Binding SelectedDate, Mode=TwoWay}" />
+                <HorizontalStackLayout Spacing="8">
+                    <Button Text="Search date" Command="{Binding SearchDateCommand}" />
+                    <Button Text="Show recent" Command="{Binding ShowRecentCommand}" />
+                    <Button Text="Refresh" Command="{Binding RefreshCommand}" />
+                </HorizontalStackLayout>
+                <Label Text="{Binding FilterText}" FontSize="12" />
+                <Label Text="{Binding Message}" TextColor="#B3261E" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Orders}" Spacing="8">
+                    <BindableLayout.EmptyView>
+                        <Label Text="No requests yet." />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12" StrokeShape="RoundRectangle 8" BackgroundColor="#F2FFFFFF">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding StatusLabel, StringFormat='Status: {0}'}" FontAttributes="Bold" TextColor="Green" />
+                                    <Label Text="{Binding OrderGuid, StringFormat='Request ID: {0}'}" FontSize="12" />
+                                    <Label Text="{Binding Date, StringFormat='Date: {0}'}" />
+                                    <Label Text="{Binding Time, StringFormat='Time: {0}'}" />
+                                    <Label Text="{Binding WeightText, StringFormat='Total weight: {0}'}" />
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Label Text="{Binding Name}" />
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                    <Label Text="{Binding TotalPrice, StringFormat='Total: {0:C}'}" />
+                                    <Label Text="{Binding PaymentStatus, StringFormat='Payment: {0}'}" FontSize="12" />
+                                    <Label Text="{Binding GleanerText}" />
+                                    <Label Text="Gleaners have arrived" FontAttributes="Bold" TextColor="Green"
+                                           IsVisible="{Binding IsCheckedIn}" />
+                                    <Button Text="Check in - gleaners have arrived" IsVisible="{Binding CanCheckIn}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DonorStatusViewModel}}, Path=AdvanceCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

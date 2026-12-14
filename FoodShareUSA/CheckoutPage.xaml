@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                          xmlns:local="clr-namespace:FoodShareUSA"
+             x:Class="FoodShareUSA.CheckoutPage"
+             Title="Checkout">
+
+    <Grid>
+        <Image Source="{local:BucketImage produce.jpg}" Aspect="AspectFill" Opacity="0.22" InputTransparent="True" />
+
+        <ScrollView VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout Margin="25" Spacing="16">
+                <Label Text="{Binding Title}" Style="{StaticResource Headline}" />
+                <Label Text="{Binding Description}" Style="{StaticResource SubHeadline}" />
+
+                <CollectionView VerticalScrollBarVisibility="Always" ItemsSource="{Binding Items}" HeightRequest="240">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,12" Padding="16">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                        <Label Text="{Binding RestaurantName}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" Text="{Binding TotalPrice, StringFormat='{}{0:C}'}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Border Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding TotalPrice, StringFormat='Total: {0:C}'}" FontAttributes="Bold" />
+                        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                        <Button Text="Place order and join gleaner queue" Command="{Binding PlaceOrderCommand}" />
+                        <Label Text="{Binding ErrorMessage}" TextColor="Red" />
+                        <Label Text="{Binding ConfirmationMessage}" TextColor="Green" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

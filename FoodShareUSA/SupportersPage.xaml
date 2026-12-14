@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FoodShareUSA.SupportersPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FoodShareUSA"
+    x:DataType="local:SupportersPage"
+    Title="Food Donations Supporters">
+
+    <Grid RowDefinitions="Auto,*">
+        <Image Grid.RowSpan="2" Source="{local:BucketImage produce.jpg}" Aspect="AspectFill" Opacity="0.22" InputTransparent="True" />
+
+        <VerticalStackLayout Padding="16" Spacing="2">
+            <Label Text="Food Donations Supporters" Style="{StaticResource Headline}" />
+            <Label Text="Tap an organization to visit its website." />
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout Padding="16,16,16,24" Spacing="12">
+            <FlexLayout BindableLayout.ItemsSource="{Binding GroupA}" Wrap="Wrap" JustifyContent="Center" Margin="0,4">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:Supporter">
+                        <Border Padding="0" StrokeThickness="0" StrokeShape="RoundRectangle 8" WidthRequest="60" HeightRequest="60" Margin="5">
+                            <Image Source="{Binding Image, Converter={StaticResource BucketImageConverter}}" Aspect="AspectFill" WidthRequest="60" HeightRequest="60"
+                                   SemanticProperties.Description="{Binding Name}" />
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:SupportersPage}}, Path=OpenCommand, x:DataType=local:SupportersPage}"
+                                    CommandParameter="{Binding Url}" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+            <Border Padding="16" BackgroundColor="#F2FFFFFF">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Feeding the Homeless: A Simple Act of Human Kindness" FontSize="20" FontAttributes="Bold" TextColor="Black" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="Homelessness remains a significant challenge in many communities around the world. While long-term solutions such as affordable housing, employment opportunities, and mental health services are essential, one immediate way people can help is by providing food to those in need. Feeding the homeless is more than giving a meal; it is an act of compassion that acknowledges the dignity and humanity of every individual." TextColor="Black" />
+                    <Label Text="For many homeless individuals, securing food is a daily struggle. Without a stable income or permanent residence, access to nutritious meals can be limited and unpredictable. Community food drives, soup kitchens, and volunteer organizations help bridge this gap by providing reliable sources of nourishment." TextColor="Black" />
+                    <Label Text="The impact of a meal extends beyond physical sustenance. Sharing food can create a sense of connection and belonging. It reminds people experiencing homelessness that they are seen, valued, and cared for by their community. Volunteers often find that serving meals helps break down stereotypes and fosters understanding between different groups of people." TextColor="Black" />
+                    <Label Text="Everyone can contribute in some way. Whether by donating food, volunteering at a local shelter, or supporting organizations that address homelessness, individuals can make a meaningful difference. Even small efforts can bring comfort and hope to someone facing difficult circumstances." TextColor="Black" />
+                    <Label Text="Feeding the homeless is not a complete solution to homelessness, but it is an important step toward building more compassionate and supportive communities." TextColor="Black" />
+                </VerticalStackLayout>
+            </Border>
+            <FlexLayout BindableLayout.ItemsSource="{Binding GroupB}" Wrap="Wrap" JustifyContent="Center" Margin="0,4">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:Supporter">
+                        <Border Padding="0" StrokeThickness="0" StrokeShape="RoundRectangle 8" WidthRequest="60" HeightRequest="60" Margin="5">
+                            <Image Source="{Binding Image, Converter={StaticResource BucketImageConverter}}" Aspect="AspectFill" WidthRequest="60" HeightRequest="60"
+                                   SemanticProperties.Description="{Binding Name}" />
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:SupportersPage}}, Path=OpenCommand, x:DataType=local:SupportersPage}"
+                                    CommandParameter="{Binding Url}" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+            <Border Padding="16" BackgroundColor="#F2FFFFFF">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Community Efforts to Combat Hunger Among the Homeless" FontSize="20" FontAttributes="Bold" TextColor="Black" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="Communities play a vital role in addressing hunger among homeless populations. Across cities and towns, local organizations, faith groups, businesses, and volunteers work together to ensure that vulnerable individuals have access to meals and basic necessities." TextColor="Black" />
+                    <Label Text="Food insecurity is a common challenge faced by people experiencing homelessness. Limited financial resources, lack of transportation, and restricted access to food storage or cooking facilities can make regular meals difficult to obtain. As a result, community-based programs have become an essential lifeline." TextColor="Black" />
+                    <Label Text="Many organizations operate soup kitchens, mobile food distribution programs, and food pantries specifically designed to serve homeless individuals. These initiatives often rely on donations and volunteer support to remain operational. In addition to meals, many programs provide information about housing assistance, healthcare services, and employment opportunities." TextColor="Black" />
+                    <Label Text="Businesses can also contribute by donating surplus food that would otherwise go to waste. Schools, restaurants, and grocery stores frequently partner with charities to distribute safe, nutritious food to those in need. Such collaborations benefit both the community and the environment by reducing food waste." TextColor="Black" />
+                    <Label Text="The success of these efforts demonstrates the power of collective action. When communities unite to address hunger, they create stronger support networks and improve the well-being of their most vulnerable members. By working together, society can move closer to ending both hunger and homelessness." TextColor="Black" />
+                </VerticalStackLayout>
+            </Border>
+            <FlexLayout BindableLayout.ItemsSource="{Binding GroupC}" Wrap="Wrap" JustifyContent="Center" Margin="0,4">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="local:Supporter">
+                        <Border Padding="0" StrokeThickness="0" StrokeShape="RoundRectangle 8" WidthRequest="60" HeightRequest="60" Margin="5">
+                            <Image Source="{Binding Image, Converter={StaticResource BucketImageConverter}}" Aspect="AspectFill" WidthRequest="60" HeightRequest="60"
+                                   SemanticProperties.Description="{Binding Name}" />
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:SupportersPage}}, Path=OpenCommand, x:DataType=local:SupportersPage}"
+                                    CommandParameter="{Binding Url}" />
+                            </Border.GestureRecognizers>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+            <Border Padding="16" BackgroundColor="#F2FFFFFF">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Why Feeding the Homeless Matters" FontSize="20" FontAttributes="Bold" TextColor="Black" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="Feeding the homeless is often viewed as a charitable act, but its importance goes far beyond meeting an immediate need. Access to food is a basic human necessity, and ensuring that everyone has enough to eat reflects the values of compassion, respect, and social responsibility." TextColor="Black" />
+                    <Label Text="A nutritious meal can have a positive impact on physical and mental health. People experiencing homelessness often face health challenges that are worsened by poor nutrition. Regular access to food can help improve energy levels, support immune function, and contribute to overall well-being." TextColor="Black" />
+                    <Label Text="Providing meals also creates opportunities for engagement. Food distribution programs frequently serve as points of contact where homeless individuals can connect with social workers, healthcare providers, and support services. These interactions may lead to assistance with housing, employment, or other critical resources." TextColor="Black" />
+                    <Label Text="Beyond helping individuals, feeding the homeless benefits society as a whole. Communities that support vulnerable populations tend to be more inclusive and resilient. Acts of kindness encourage civic participation and inspire others to contribute to positive social change." TextColor="Black" />
+                    <Label Text="Ultimately, feeding the homeless is about recognizing the inherent worth of every person. While addressing homelessness requires comprehensive solutions, ensuring that no one goes hungry is a fundamental and meaningful place to start." TextColor="Black" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Padding="16" BackgroundColor="#F2FFFFFF">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="High Quality Advertizing" FontSize="20" FontAttributes="Bold" TextColor="Black" SemanticProperties.HeadingLevel="Level2" />
+                    <Label Text="Have a question or want to get in touch? Send us an email." TextColor="Black" />
+                    <Entry x:Name="ContactEmailEntry" Placeholder="Your email address" Keyboard="Email" AutomationId="SupportContactEmail" />
+                    <Editor x:Name="ContactMessageEditor" Placeholder="Your message" AutoSize="TextChanges" MinimumHeightRequest="100" AutomationId="SupportContactMessage" />
+                    <Button Text="Write email" Clicked="OnSendEmailClicked" AutomationId="SupportSendEmail" />
+                    <Label x:Name="EmailStatusLabel" IsVisible="False" FontSize="13" TextColor="Black" />
+                </VerticalStackLayout>
+            </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

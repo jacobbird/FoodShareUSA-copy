@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FoodShareUSA.GleanerRequestsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:local="clr-namespace:FoodShareUSA"
+    xmlns:vm="clr-namespace:FoodShareUSA.ViewModels"
+    Title="Gleaner Requests">
+
+    <Grid>
+        <Image Source="{local:BucketImage produce.jpg}" Aspect="AspectFill" Opacity="0.22" InputTransparent="True" />
+
+        <ScrollView VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout Padding="16" Spacing="12">
+                <Label Text="Gleaner Requests" Style="{StaticResource Headline}" />
+                <VerticalStackLayout x:Name="WeeklyScheduleSection" Spacing="8" IsVisible="False">
+                    <Label x:Name="WeeklyScheduleTitle" Text="Weekly schedule" FontAttributes="Bold" FontSize="18" />
+                    <VerticalStackLayout x:Name="WeeklyScheduleList" Spacing="8" />
+                </VerticalStackLayout>
+                <VerticalStackLayout x:Name="DriverSection" Spacing="12">
+                <Label Text="Check in so donors' pickup requests can be sent to you." />
+                <Button Text="Check in at my location" Command="{Binding CheckInCommand}" />
+                <Button Text="Refresh" Command="{Binding RefreshCommand}" />
+                <Label Text="{Binding Message}" TextColor="#B3261E" />
+
+                <Label Text="Open requests from donors" FontAttributes="Bold" FontSize="18" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding OpenRequests}" Spacing="8">
+                    <BindableLayout.EmptyView>
+                        <Label Text="No open requests right now." />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12" StrokeShape="RoundRectangle 8" BackgroundColor="#F2FFFFFF">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding Items[0].RestaurantName, StringFormat='Pickup from {0}'}" FontAttributes="Bold" />
+                                    <Label Text="{Binding PickupAddress.Street}" />
+                                    <Label Text="{Binding CreatedAt, StringFormat='Requested {0:g}'}" />
+                                    <Label Text="{Binding Id, StringFormat='Order ID: {0}'}" FontSize="12" />
+                                    <Button Text="Accept request"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DriverDashboardViewModel}}, Path=AcceptRequestCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Text="New pickup requests" FontAttributes="Bold" FontSize="18" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Offers}" Spacing="8">
+                    <BindableLayout.EmptyView>
+                        <Label Text="No pickup requests right now." />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12" StrokeShape="RoundRectangle 8" BackgroundColor="#F2FFFFFF">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding Items[0].RestaurantName, StringFormat='Pickup from {0}'}" FontAttributes="Bold" />
+                                    <Label Text="{Binding PickupAddress.Street}" />
+                                    <Label Text="{Binding TotalPrice, StringFormat='Order total: {0:C}'}" />
+                                    <Label Text="{Binding Status, StringFormat='Status: {0}'}" />
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Button Text="Accept"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DriverDashboardViewModel}}, Path=AcceptCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        <Button Text="Decline"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DriverDashboardViewModel}}, Path=DeclineCommand}"
+                                                CommandParameter="{Binding .}" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Text="My active pickups" FontAttributes="Bold" FontSize="18" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ActiveOrders}" Spacing="8">
+                    <BindableLayout.EmptyView>
+                        <Label Text="No active pickups." />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12" StrokeShape="RoundRectangle 8" BackgroundColor="#F2FFFFFF">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding Items[0].RestaurantName, StringFormat='Pickup from {0}'}" FontAttributes="Bold" />
+                                    <Label Text="{Binding PickupAddress.Street}" />
+                                    <Label Text="{Binding Status, StringFormat='Status: {0}'}" />
+                                    <Button Text="Open route"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DriverDashboardViewModel}}, Path=RouteCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

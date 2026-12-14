@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                          xmlns:local="clr-namespace:FoodShareUSA"
+             x:Class="FoodShareUSA.HomePage"
+             Title="Home">
+
+    <Grid>
+        <Image
+            Source="{local:BucketImage produce.jpg}"
+            Aspect="AspectFill"
+            Opacity="0.22"
+            InputTransparent="True" />
+
+        <ScrollView VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout
+                    Margin="25"
+                Spacing="25"
+                VerticalOptions="Center">
+                <Label
+                    Text="{Binding Title}"
+                    Style="{StaticResource Headline}"
+                    SemanticProperties.HeadingLevel="Level1" />
+
+                <Label
+                    Text="{Binding Description}"
+                    Style="{StaticResource SubHeadline}"
+                    SemanticProperties.HeadingLevel="Level2" />
+
+                <Border
+                    Padding="20"
+                    BackgroundColor="#F7FFFFFF"
+                    Stroke="#D9E5D7"
+                    StrokeShape="RoundRectangle 16">
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            Text="Get in touch"
+                            FontSize="22"
+                            FontAttributes="Bold" />
+                        <Label Text="Send us a message using your email app." />
+                        <Entry
+                            Placeholder="Your email address"
+                            Keyboard="Email"
+                            Text="{Binding ContactEmail}"
+                            AutomationId="ContactEmail" />
+                        <Editor
+                            Placeholder="How can we help?"
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="100"
+                            Text="{Binding ContactMessage}"
+                            AutomationId="ContactMessage" />
+                        <Button
+                            Text="Write email"
+                            Command="{Binding SendEmailCommand}"
+                            AutomationId="SendEmail" />
+                        <Label
+                            Text="{Binding EmailStatusMessage}"
+                            IsVisible="{Binding HasEmailStatusMessage}"
+                            FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button
+                    Text="Schedule a Pickup"
+                    Command="{Binding SchedulePickupCommand}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

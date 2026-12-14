@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.git/
+artifacts/
+session-state/
+*.db
+*.db-shm
+*.db-wal
+.vs/

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FoodShareUSA"
+             xmlns:models="clr-namespace:FoodShareUSA.Models"
+             xmlns:viewModels="clr-namespace:FoodShareUSA.ViewModels"
+             x:Class="FoodShareUSA.RestaurantDetailPage"
+             x:DataType="viewModels:RestaurantDetailViewModel"
+             Title="Donor Detail">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="ProduceDairyQuantityButtonStyle" TargetType="Button">
+                <Style.Triggers>
+                    <DataTrigger TargetType="Button" Binding="{Binding UsesProduceDairyFormatting, x:DataType=models:MenuItem}" Value="True">
+                        <Setter Property="BorderColor" Value="White" />
+                        <Setter Property="BorderWidth" Value="2" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="SmallBakeryDairyTextStyle" TargetType="Label">
+                <Style.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding UsesSmallFont, x:DataType=models:MenuItem}" Value="True">
+                        <Setter Property="FontSize" Value="12" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior Command="{Binding GoBackCommand}" />
+    </Shell.BackButtonBehavior>
+
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="0">
+        <Image Grid.RowSpan="3" Source="{local:BucketImage produce.jpg}" Aspect="AspectFill" Opacity="0.22" InputTransparent="True" />
+        <Label Padding="0" Margin="0" TextColor="Black" Grid.Row="0" Text="{Binding RestaurantName}" Style="{StaticResource Headline}" SemanticProperties.HeadingLevel="Level1" />
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Start" />
+        <BoxView Grid.Row="2" Color="#76FFFFFF" InputTransparent="True" />
+        <CollectionView VerticalScrollBarVisibility="Always" Grid.Row="2" Margin="0,-3,0,0" ItemsSource="{Binding MenuSections}" SelectionMode="None">
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="16,0,16,0" Spacing="0">
+                    <Label Padding="0" Margin="0,4,0,0" TextColor="Black" Text="Cart" FontSize="12" FontAttributes="Bold" />
+                    <HorizontalStackLayout Spacing="5" HorizontalOptions="Start" Margin="0,0,0,10">
+                        <ImageButton Source="{local:BucketImage cart.jpg}" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" Padding="0" Command="{Binding ViewCartCommand}" SemanticProperties.Description="View cart" />
+                        <Label Text="{Binding CartItemCount, StringFormat='{0} items'}" TextColor="Black" VerticalOptions="Center" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                    <Label Padding="0" Margin="0,4,0,0" TextColor="Black" Text="Hours" FontSize="12" FontAttributes="Bold" />
+                    <Label Padding="0" Margin="0" TextColor="Black" Text="{Binding Availability}" FontAttributes="Bold" />
+                    <Label Padding="0" Margin="0,4,0,0" TextColor="Black" Text="Details" FontSize="12" FontAttributes="Bold" />
+                    <Label Padding="0" Margin="0" TextColor="Black" Text="{Binding Details}" />
+                    <Label Padding="0" Margin="0,4,0,0" TextColor="Black" Text="Address" FontSize="12" FontAttributes="Bold" />
+                    <Label Padding="0" Margin="0" TextColor="Black" Text="{Binding Address}" />
+                    <Label Padding="0" Margin="0" Text="{Binding ErrorMessage}" TextColor="Red" />
+                    <Label Padding="0" Margin="0" Text="{Binding CartMessage}" TextColor="Green" />
+                    <BoxView HeightRequest="1" Color="Black" HorizontalOptions="Fill" Margin="0,2,0,0" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:MenuCategorySection">
+                    <Border Margin="5,5,5,0" Padding="0" Stroke="#9E9E9E" StrokeThickness="1" BackgroundColor="#CCFFFFFF" StrokeShape="RoundRectangle 8"><VerticalStackLayout Padding="16,0,16,0" Spacing="10">
+                        <Label Padding="8,10" Margin="3" TextColor="Black" Text="{Binding Name}" Style="{StaticResource SubHeadline}" FontAttributes="Bold" />
+                        <Image HeightRequest="400" HorizontalOptions="Fill" Aspect="AspectFill" Source="{Binding Image, Converter={StaticResource BucketImageConverter}}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}" Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:MenuItem">
+                                    <Grid Padding="12,6" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="4">
+                                        <Label Padding="8,2" BackgroundColor="#FFFFFFFF" Margin="3" TextColor="Black" Grid.Row="0" Grid.ColumnSpan="2" Text="{Binding DisplayName}" Style="{StaticResource SmallBakeryDairyTextStyle}" FontAttributes="Bold">
+                                            <Label.Triggers>
+                                                <MultiTrigger TargetType="Label">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsGardenSalad}" Value="True" />
+                                                        <BindingCondition Binding="{Binding Source={RelativeSource AncestorType={x:Type models:MenuCategorySection}}, Path=Name, x:DataType=models:MenuCategorySection}" Value="Bakery" />
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter Property="Text" Value="Bakery" />
+                                                </MultiTrigger>
+                                                <MultiTrigger TargetType="Label">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsGardenSalad}" Value="True" />
+                                                        <BindingCondition Binding="{Binding Source={RelativeSource AncestorType={x:Type models:MenuCategorySection}}, Path=Name, x:DataType=models:MenuCategorySection}" Value="Drinks" />
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter Property="Text" Value="Drinks" />
+                                                </MultiTrigger>
+                                                <MultiTrigger TargetType="Label">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsGardenSalad}" Value="True" />
+                                                        <BindingCondition Binding="{Binding Source={RelativeSource AncestorType={x:Type models:MenuCategorySection}}, Path=Name, x:DataType=models:MenuCategorySection}" Value="Dairy" />
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter Property="Text" Value="Dairy" />
+                                                </MultiTrigger>
+                                                <MultiTrigger TargetType="Label">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsGardenSalad}" Value="True" />
+                                                        <BindingCondition Binding="{Binding Source={RelativeSource AncestorType={x:Type models:MenuCategorySection}}, Path=Name, x:DataType=models:MenuCategorySection}" Value="Meat" />
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter Property="Text" Value="Meat" />
+                                                </MultiTrigger>
+                                                <MultiTrigger TargetType="Label">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsGardenSalad}" Value="True" />
+                                                        <BindingCondition Binding="{Binding Source={RelativeSource AncestorType={x:Type models:MenuCategorySection}}, Path=Name, x:DataType=models:MenuCategorySection}" Value="Mixed" />
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter Property="Text" Value="Mixed" />
+                                                </MultiTrigger>
+                                                <MultiTrigger TargetType="Label">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsGardenSalad}" Value="True" />
+                                                        <BindingCondition Binding="{Binding Source={RelativeSource AncestorType={x:Type models:MenuCategorySection}}, Path=Name, x:DataType=models:MenuCategorySection}" Value="Deli" />
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter Property="Text" Value="Deli" />
+                                                </MultiTrigger>
+                                                <MultiTrigger TargetType="Label">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsGardenSalad}" Value="True" />
+                                                        <BindingCondition Binding="{Binding Source={RelativeSource AncestorType={x:Type models:MenuCategorySection}}, Path=Name, x:DataType=models:MenuCategorySection}" Value="Produce" />
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter Property="Text" Value="Produce" />
+                                                </MultiTrigger>
+                                                <MultiTrigger TargetType="Label">
+                                                    <MultiTrigger.Conditions>
+                                                        <BindingCondition Binding="{Binding IsGardenSalad}" Value="True" />
+                                                        <BindingCondition Binding="{Binding Source={RelativeSource AncestorType={x:Type models:MenuCategorySection}}, Path=Name, x:DataType=models:MenuCategorySection}" Value="Non-Food" />
+                                                    </MultiTrigger.Conditions>
+                                                    <Setter Property="Text" Value="Non-Food" />
+                                                </MultiTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Grid Grid.Row="1" Grid.ColumnSpan="2" HorizontalOptions="Center" ColumnDefinitions="Auto,Auto,Auto" ColumnSpacing="6" BackgroundColor="White" Margin="6">
+                                            <Button Text="−" Style="{StaticResource ProduceDairyQuantityButtonStyle}" Command="{Binding Source={RelativeSource AncestorType={x:Type local:RestaurantDetailPage}}, Path=ViewModel.DecreaseMenuItemCommand, x:DataType=local:RestaurantDetailPage}" CommandParameter="{Binding .}" />
+                                            <Label Padding="8,2" BackgroundColor="#FFFFFFFF" Margin="3" TextColor="Black" Grid.Column="1" Text="{Binding CartQuantity}" VerticalOptions="Center" />
+                                            <Button Grid.Column="2" Text="+" Style="{StaticResource ProduceDairyQuantityButtonStyle}" Command="{Binding Source={RelativeSource AncestorType={x:Type local:RestaurantDetailPage}}, Path=ViewModel.AddToCartCommand, x:DataType=local:RestaurantDetailPage}" CommandParameter="{Binding .}" />
+                                        </Grid>
+                                        <Label Padding="8,2" BackgroundColor="#FFFFFFFF" Margin="3" TextColor="Black" Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding WeightSummary}" IsVisible="{Binding ShowWeightSummary}" Style="{StaticResource SmallBakeryDairyTextStyle}" />
+                                        <Label Padding="8,2" BackgroundColor="#FFFFFFFF" Margin="3" TextColor="Black" Grid.Row="3" Grid.ColumnSpan="2" MinimumHeightRequest="50" Text="{Binding Description}" Style="{StaticResource SmallBakeryDairyTextStyle}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout></Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

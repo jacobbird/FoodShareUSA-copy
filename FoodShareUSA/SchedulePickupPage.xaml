@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FoodShareUSA.ViewModels"
+             x:Class="FoodShareUSA.SchedulePickupPage"
+             Title="Schedule a Pickup">
+    <ScrollView VerticalScrollBarVisibility="Always">
+        <VerticalStackLayout Margin="25" Spacing="16">
+            <Label Text="Schedule a Pickup" Style="{StaticResource Headline}" />
+            <Label Text="Choose how often you would like to arrange pickups." Style="{StaticResource SubHeadline}" />
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Donor" FontAttributes="Bold" FontSize="18" />
+                    <Label Text="Choose a donor from the sample list, or type one in below" FontAttributes="Bold" />
+                    <Picker Title="Select a donor"
+                            ItemsSource="{Binding Restaurants}"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding SelectedRestaurant, Mode=TwoWay}" />
+                    <Button Text="Browse donors" Command="{Binding BrowseRestaurantsCommand}" />
+
+                    <Label Text="Donor name" FontAttributes="Bold" />
+                    <Entry Placeholder="Donor name" Text="{Binding RestaurantName, Mode=TwoWay}" />
+
+                    <Label Text="Donor address" FontAttributes="Bold" />
+                    <Entry Placeholder="Donor address" Text="{Binding RestaurantAddress, Mode=TwoWay}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Pickup time" FontAttributes="Bold" FontSize="18" />
+                    <Label Text="Delivery time" FontAttributes="Bold" />
+                    <TimePicker Time="{Binding DeliveryTime}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Repeat" FontAttributes="Bold" FontSize="18" />
+                    <Picker Title="Select frequency"
+                            ItemsSource="{Binding Frequencies}"
+                            SelectedItem="{Binding SelectedFrequency}" />
+
+                    <Label Text="Daily pickups repeat every day of the week." IsVisible="{Binding IsDaily}" />
+
+                    <VerticalStackLayout Spacing="4" IsVisible="{Binding IsWeekly}">
+                        <Label Text="Pickup days (choose any days of the week)" FontAttributes="Bold" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding DayOptions}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalOptions="Center" />
+                                        <Label Text="{Binding Name}" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Button Text="Select / clear every day" Command="{Binding SelectAllDaysCommand}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Start date" FontAttributes="Bold" FontSize="18" />
+                    <DatePicker Date="{Binding StartDate}" MinimumDate="{Binding MinimumDate}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding Message}" TextColor="Green" />
+            <Button Text="Save schedule" Command="{Binding ContinueCommand}" />
+
+            <Border Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Your scheduled pickups" FontAttributes="Bold" FontSize="18" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Schedules}" Spacing="10">
+                        <BindableLayout.EmptyView>
+                            <Label Text="No scheduled pickups yet. Save one above." />
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12" StrokeShape="RoundRectangle 8">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="{Binding RestaurantName}" FontAttributes="Bold" />
+                                        <Label Text="{Binding RestaurantAddress}" />
+                                        <Label Text="{Binding Summary}" />
+                                        <Label Text="{Binding UpcomingText}" FontSize="12" />
+                                        <Button Text="Delete schedule" BackgroundColor="#B3261E"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SchedulePickupViewModel}}, Path=DeleteScheduleCommand}"
+                                                CommandParameter="{Binding .}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

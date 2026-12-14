@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FoodShareUSA.RegisterPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:local="clr-namespace:FoodShareUSA"
+    Title="Register">
+
+    <Grid>
+        <Image
+            Source="{local:BucketImage produce.jpg}"
+            Aspect="AspectFill"
+            Opacity="0.22"
+            InputTransparent="True" />
+
+        <ScrollView VerticalScrollBarVisibility="Always">
+            <VerticalStackLayout
+                Margin="25"
+                Spacing="16"
+                VerticalOptions="Center">
+                <Label
+                    Text="Create account"
+                    Style="{StaticResource Headline}"
+                    SemanticProperties.HeadingLevel="Level1" />
+
+                <Label Text="Display name" FontAttributes="Bold" Margin="0,0,0,-12" />
+                <Border Padding="4">
+                    <Entry
+                        Placeholder="Display name"
+                        Text="{Binding DisplayName}" />
+                </Border>
+
+                <Label Text="Email" FontAttributes="Bold" Margin="0,0,0,-12" />
+                <Border Padding="4">
+                    <Entry
+                        Placeholder="Email"
+                        Text="{Binding Email}"
+                        Keyboard="Email" />
+                </Border>
+
+                <Label Text="Password" FontAttributes="Bold" Margin="0,0,0,-12" />
+                <Border Padding="4">
+                    <Entry
+                        Placeholder="Password"
+                        Text="{Binding Password}"
+                        IsPassword="True" />
+                </Border>
+
+                <Label Text="Account type" FontAttributes="Bold" Margin="0,0,0,-12" />
+                <Border Padding="4">
+                    <Picker
+                        Title="I am a"
+                        ItemsSource="{Binding AccountTypes}"
+                        SelectedItem="{Binding AccountType}" />
+                </Border>
+
+                <Label Text="OR CONTINUE WITH" HorizontalTextAlignment="Center" TextColor="Gray" FontSize="12" />
+                <Button
+                    Text="Continue with Google"
+                    BackgroundColor="White"
+                    TextColor="#202124"
+                    BorderColor="#DADCE0"
+                    BorderWidth="1"
+                    Command="{Binding GoogleSignInCommand}"
+                    AutomationId="GoogleSignIn" />
+                <Button
+                    Text="Continue with Apple"
+                    BackgroundColor="Black"
+                    TextColor="White"
+                    Command="{Binding AppleSignInCommand}"
+                    AutomationId="AppleSignIn" />
+
+                <Button
+                    Text="Register"
+                    Command="{Binding RegisterCommand}" />
+
+                <Button
+                    Text="Back to login"
+                    Command="{Binding BackToLoginCommand}" />
+
+                <Label Text="{Binding Message}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="True">
+                            <Setter Property="TextColor" Value="#B3261E" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="False">
+                            <Setter Property="TextColor" Value="#1D7A38" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

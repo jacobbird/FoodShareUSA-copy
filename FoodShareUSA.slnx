@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FoodShareUSA.Api/FoodShareUSA.Api.csproj" />
+  <Project Path="FoodShareUSA.Tests/FoodShareUSA.Tests.csproj" />
+  <Project Path="FoodShareUSA/FoodShareUSA.csproj" />
+</Solution>
